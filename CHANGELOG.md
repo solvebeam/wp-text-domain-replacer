@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.2.0 - 2026-09-11
+
+### Added
+
+- Added a `--phpcs` option that verifies the result of a run with the WordPress Coding Standards `WordPress.WP.I18n` sniff, accepting only the replacement text domain.
+- Added support for enabling the same verification through the `phpcs` key in the `composer.json` configuration.
+- Added a `test-phpcs` Composer script that runs the test fixtures with verification enabled.
+- Added a Composer `suggest` entry for `wp-coding-standards/wpcs`, which is required for the new option.
+
+### Changed
+
+- Verification runs against the output directory when `--output` is used, and otherwise against `--dir`.
+- The command now exits with the phpcs exit code when verification is enabled, so failures surface in CI.
+- The command now stops with an explanatory install message when `squizlabs/php_codesniffer` or `wp-coding-standards/wpcs` is missing.
+
+### Dependencies
+
+- No Composer dependency changes in this release. The `require` and `require-dev` constraints are unchanged since 1.1.0, and the repository does not track a `composer.lock` file.
+
 ## 1.1.0 - 2026-09-11
 
 ### Added
