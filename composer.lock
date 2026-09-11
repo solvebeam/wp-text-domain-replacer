@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "256bd1a6583539382e5d898ed9d307f5",
+    "content-hash": "074fe8a8b5e60f49d80e6baea2415976",
     "packages": [
         {
             "name": "mck89/peast",
