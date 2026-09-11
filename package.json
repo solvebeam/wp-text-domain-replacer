@@ -1,5 +1,30 @@
 {
-  "dependencies": {
-    "@wordpress/i18n": "^6.28.0"
-  }
+	"name": "@solvebeam/wp-text-domain-replacer",
+	"version": "1.1.0",
+	"description": "A developer tool for replacing WordPress translation text domains in PHP, JavaScript, and block.json files.",
+	"author": "SolveBeam",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"internationalization",
+		"text-domain"
+	],
+	"homepage": "https://github.com/solvebeam/wp-text-domain-replacer#readme",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/solvebeam/wp-text-domain-replacer.git"
+	},
+	"bugs": {
+		"url": "https://github.com/solvebeam/wp-text-domain-replacer/issues"
+	},
+	"dependencies": {
+		"@wordpress/i18n": "^6.28.0"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^35.0.0"
+	},
+	"prettier": "@wordpress/prettier-config",
+	"scripts": {
+		"lint:pkg-json": "wp-scripts lint-pkg-json"
+	}
 }

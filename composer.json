@@ -1,6 +1,7 @@
 {
 	"name": "solvebeam/wp-text-domain-replacer",
 	"description": "A developer tool for replacing WordPress translation text domains in PHP, JavaScript, and `block.json` files.",
+	"license": "GPL-2.0-or-later",
 	"authors": [
 		{
 			"name": "SolveBeam",
