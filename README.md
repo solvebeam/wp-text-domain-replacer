@@ -16,6 +16,7 @@ A developer tool for replacing WordPress translation text domains in PHP, JavaSc
   - [Options](#options)
   - [Examples](#examples)
 - [Configuration via composer.json](#configuration-via-composerjson)
+- [Verifying with phpcs](#verifying-with-phpcs)
 - [Alternatives](#alternatives)
 - [Links](#links)
 
@@ -95,6 +96,14 @@ Exclude directories or files by name. You can specify multiple patterns by repea
 
 **Example:** `--exclude=node_modules --exclude=vendor`
 
+#### `--phpcs`
+
+After replacement, verify the result by running `vendor/bin/phpcs` with the [`WordPress.WP.I18n`](https://github.com/WordPress/WordPress-Coding-Standards/blob/trunk/WordPress/Sniffs/WP/I18nSniff.php) sniff against the output directory (or `--dir` if no `--output` is set), allowing only the `--replace` text domain.
+
+This requires [`wp-coding-standards/wpcs`](https://packagist.org/packages/wp-coding-standards/wpcs) (and `squizlabs/php_codesniffer`) to be installed. If they are missing, `wptdr` exits with an error explaining how to install them. If phpcs finds violations, `wptdr` exits with phpcs's non-zero exit code, making this suitable for CI.
+
+**Example:** `--phpcs`
+
 ### Examples
 
 **Basic replacement in current directory:**
@@ -130,6 +139,19 @@ vendor/bin/wptdr \
   --exclude=node_modules
 ```
 
+**Replace and verify with phpcs:**
+
+```bash
+composer require --dev wp-coding-standards/wpcs
+
+vendor/bin/wptdr \
+  --dir=src \
+  --output=build/src \
+  --search=old_domain \
+  --replace=new_domain \
+  --phpcs
+```
+
 **Add to Composer scripts:**
 
 ```json
@@ -144,6 +166,14 @@ Then run with:
 
 ```bash
 composer update-text-domain
+```
+
+## Verifying with phpcs
+
+This repository has a `composer test-verify` script that exercises `--phpcs` against a scratch copy of `tests/input`. It excludes `custom-args-namespaced-function.php`, since that fixture intentionally triggers unrelated phpcs errors (see [Limitations](#limitations)) and is not indicative of a text domain problem.
+
+```bash
+composer test-verify
 ```
 
 ## Limitations
@@ -208,7 +238,8 @@ Add a new `extra` section to your `composer.json`:
       "exclude": [
         "vendor",
         "node_modules"
-      ]
+      ],
+      "phpcs": true
     }
   }
 }

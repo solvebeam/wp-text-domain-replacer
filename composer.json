@@ -38,7 +38,11 @@
 	"require-dev": {
 		"pronamic/wp-coding-standards": "^2.5"
 	},
+	"suggest": {
+		"wp-coding-standards/wpcs": "Enables the --phpcs option in wptdr to verify text domain replacements using the WordPress.WP.I18n sniff."
+	},
 	"scripts": {
-		"test": "bin/wptdr --dir=tests/input --output=tests/output --search=old --search=older --search=block-development-examples --replace=new --exclude=exclude"
+		"test": "bin/wptdr --dir=tests/input --output=tests/output --search=old --search=older --search=block-development-examples --replace=new --exclude=exclude",
+		"test-phpcs": "bin/wptdr --dir=tests/input --output=tests/output --search=old --search=older --search=block-development-examples --replace=new --exclude=exclude --phpcs"
 	}
 }
