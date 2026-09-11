@@ -31,8 +31,8 @@
 		}
 	},
 	"require": {
-		"nikic/php-parser": "^5.0"
 		"mck89/peast": "^1.18",
+		"nikic/php-parser": "^5.8"
 	},
 	"require-dev": {
 		"pronamic/wp-coding-standards": "^2.3"
